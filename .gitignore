@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.pytest_cache/
+*.egg-info/
+demo_report.html
+safety_report.html
+sponsor_config.json
+run_native_host.sh

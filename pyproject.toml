@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "website-safety-checker"
+version = "2.5.0"
+description = "SSRF-guarded CLI, side-panel GUI (dark mode + SQLite history), and browser Native Messaging bridge."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+full = ["tldextract", "python-whois", "dnspython"]
+dev = ["pytest"]
+
+[project.scripts]
+urlcheck = "website_safety_checker:main"
+urlcheck-gui = "urlcheck_gui:main"
+
+[tool.setuptools]
+py-modules = ["website_safety_checker", "urlcheck_gui", "history_store", "native_host"]
