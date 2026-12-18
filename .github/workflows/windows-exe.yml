@@ -1,0 +1,31 @@
+name: Build Windows GUI EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build Windows GUI executable
+        run: pyinstaller --noconfirm --onefile --windowed --name LinkSafetyChecker LinkSafetyChecker.spec
+
+      - name: Upload Windows executable artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: LinkSafetyChecker-windows-exe
+          path: dist/LinkSafetyChecker.exe
